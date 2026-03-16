@@ -1,0 +1,36 @@
+{
+  "model_config": {
+    "provider": "qwen",  // 或 "openai", "anthropic" 等
+    "model_name": "qwen-max",  // 使用通义千问的最大版本模型
+    "temperature": 0.3,
+    "api_key": "sk-f6c4d15a94ce4c49abfe70cdc9d928e9",  // 固定使用提供的API密钥
+    "api_key_env_var": "QWEN_API_KEY",  // 备用环境变量配置
+    "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1"  // 通义千问API端点
+  },
+  "ocr_config": {
+    "enabled": true,
+    "engine": "simulated",  // 在实际部署中可以替换为 "tesseract", "easyocr", "mineru_api" 等
+    "config": {
+      "language": "chi_sim+eng",
+      "dpi": 300
+    }
+  },
+  "dify_api_config": {
+    "enabled": false,
+    "base_url": "http://localhost:5001",  // 实际部署时替换为真实的Dify服务器地址
+    "endpoints": {
+      "balance_sheet": "/aiLlm/balanceSheet",
+      "income_statement": "/aiLlm/incomeStatement",
+      "cash_flow_statement": "/aiLlm/cashFlowStatement"
+    },
+    "timeout": 30
+  },
+  "financial_analysis_config": {
+    "default_company_name_field": "company_name",
+    "supported_document_types": [
+      ".pdf", ".doc", ".docx", ".xls", ".xlsx", ".jpg", ".jpeg", ".png"
+    ],
+    "max_file_size_mb": 50,
+    "max_documents": 10
+  }
+}
